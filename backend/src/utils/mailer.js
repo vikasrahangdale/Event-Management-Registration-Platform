@@ -6,7 +6,11 @@ export async function sendRegistrationConfirmationEmail({ registration, event })
   }
 
   const subject = `Registration Confirmed: ${event.name} (${registration.registrationId})`;
+
+
   const location = event.mode === 'online' ? event.meetingLink || 'Online Virtual Event' : event.venue || 'Venue TBD';
+
+
   const text = [
     `Hi ${registration.name},`,
     '',
@@ -18,6 +22,9 @@ export async function sendRegistrationConfirmationEmail({ registration, event })
     '',
     'Keep this Registration ID handy for check-in.',
   ].join('\n');
+
+
+  
 
   const hasSmtp = Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
   if (!hasSmtp) {
