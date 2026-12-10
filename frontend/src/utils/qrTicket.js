@@ -43,6 +43,8 @@ export function buildTicketPassSvg({ registration, event, qrSvgParts }) {
   const viewBox = qrSvgParts?.viewBox || '0 0 33 33';
   const inner = qrSvgParts?.inner || '';
 
+
+  
   return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420">
     <rect width="900" height="420" rx="24" fill="#458393"/>
     <rect x="24" y="24" width="852" height="372" rx="18" fill="#FFF3C8" stroke="#E5CB90" stroke-width="2"/>
